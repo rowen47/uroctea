@@ -1,0 +1,17 @@
+{
+  "policies": [
+    {
+      "id": "no-new-external-db",
+      "require": "no_new_connections",
+      "client": "client",
+      "server": "db",
+      "profile": "tcp_syn",
+      "original": {
+        "src": "192.0.2.130",
+        "dst": "192.0.2.1",
+        "sport": "41500:41504",
+        "dport": 15432
+      }
+    }
+  ]
+}

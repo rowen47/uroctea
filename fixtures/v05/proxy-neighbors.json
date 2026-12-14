@@ -1,0 +1,5 @@
+[
+{"dev": "eth0", "dst": "172.30.0.1", "lladdr": "02:05:00:00:00:0b", "state": ["PERMANENT"]},
+{"dev": "eth0", "dst": "172.30.0.3", "lladdr": "02:05:00:00:00:20", "state": ["PERMANENT"]},
+{"dev": "eth0", "dst": "172.30.0.4", "lladdr": "02:05:00:00:00:21", "state": ["PERMANENT"]}
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "dst": "172.19.0.0/24",
+    "dev": "eth0",
+    "protocol": "kernel",
+    "scope": "link"
+  },
+  {
+    "dst": "172.20.0.0/24",
+    "dev": "eth1",
+    "protocol": "kernel",
+    "scope": "link"
+  }
+]

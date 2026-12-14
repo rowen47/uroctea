@@ -1,0 +1,26 @@
+[
+  {
+    "ifindex": 2,
+    "ifname": "eth0",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "172.19.0.2",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 3,
+    "ifname": "eth1",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "172.20.0.2",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "ifindex": 2,
+    "ifname": "eth0",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "veth"
+    },
+    "link_index": 8,
+    "link_netnsid": 0
+  },
+  {
+    "ifindex": 3,
+    "ifname": "eth1",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "veth"
+    },
+    "link_index": 9,
+    "link_netnsid": 0
+  }
+]

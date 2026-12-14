@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "policies": [
+    {
+      "id": "proxy-reaches-frontend-on-layer2",
+      "from": {
+        "service": "proxy"
+      },
+      "to": {
+        "service": "frontend",
+        "on_network": "front"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "target_port": 8080,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    },
+    {
+      "id": "frontend-reaches-api-on-layer2",
+      "from": {
+        "service": "frontend"
+      },
+      "to": {
+        "service": "api",
+        "on_network": "front"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "target_port": 9000,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    },
+    {
+      "id": "api-reaches-db-on-layer2",
+      "from": {
+        "service": "api",
+        "on_network": "back"
+      },
+      "to": {
+        "service": "db",
+        "on_network": "back"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "target_port": 5432,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    },
+    {
+      "id": "worker-reaches-cache",
+      "from": {
+        "service": "worker"
+      },
+      "to": {
+        "service": "cache",
+        "on_network": "back"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "target_port": 6379,
+      "source_ports": "41200:41215",
+      "protocol": "udp"
+    },
+    {
+      "id": "frontend-must-not-reach-db",
+      "from": {
+        "service": "frontend"
+      },
+      "to": {
+        "service": "db",
+        "on_network": "back"
+      },
+      "access": "direct",
+      "require": "no_connection",
+      "target_port": 5432,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    },
+    {
+      "id": "frontend-reaches-worker-via-router",
+      "from": {
+        "service": "frontend"
+      },
+      "to": {
+        "service": "worker",
+        "on_network": "back"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "target_port": 9000,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    },
+    {
+      "id": "proxy-publication",
+      "from": {
+        "network": "internet"
+      },
+      "to": {
+        "service": "proxy"
+      },
+      "access": "published",
+      "require": "all_connections",
+      "target_port": 8080,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    },
+    {
+      "id": "worker-egress",
+      "from": {
+        "service": "worker"
+      },
+      "to": {
+        "network": "internet"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "target_port": 9000,
+      "source_ports": "41200:41215",
+      "protocol": "udp"
+    }
+  ]
+}

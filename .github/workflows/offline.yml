@@ -1,0 +1,23 @@
+name: Uroctea offline verification
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim
+    timeout-minutes: 15
+    steps:
+      - name: Provision the ephemeral build container
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git g++ make binutils pkg-config linux-libc-dev nlohmann-json3-dev libyaml-cpp-dev python3 iptables
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and run public offline regressions
+        run: make -j2 test reference
+      - name: Verify the accepted and exposed demonstrations
+        run: python3 tools/demo.py build/demo

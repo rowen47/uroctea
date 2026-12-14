@@ -1,0 +1,20 @@
+[
+  {
+    "ifindex": 2,
+    "ifname": "eth0",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "veth"
+    },
+    "link_index": 7,
+    "link_netnsid": 0
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "Id": "container-app",
+    "Name": "/project-app-1",
+    "State": {
+      "Running": true,
+      "Paused": false
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "app",
+        "com.docker.compose.project": "project"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "project_frontend"
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "frontend": {
+          "NetworkID": "example-frontend-network",
+          "EndpointID": "endpoint-app",
+          "IPAddress": "172.18.0.2",
+          "IPPrefixLen": 24,
+          "Gateway": "172.18.0.1",
+          "GlobalIPv6Address": ""
+        }
+      },
+      "Ports": {
+        "8080/tcp": null
+      }
+    }
+  },
+  {
+    "Id": "container-db",
+    "Name": "/project-db-1",
+    "State": {
+      "Running": true,
+      "Paused": false
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "db",
+        "com.docker.compose.project": "project"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "project_backend"
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "backend": {
+          "NetworkID": "example-backend-network",
+          "EndpointID": "endpoint-db",
+          "IPAddress": "172.19.0.2",
+          "IPPrefixLen": 24,
+          "Gateway": "172.19.0.1",
+          "GlobalIPv6Address": ""
+        },
+        "maintenance": {
+          "NetworkID": "example-maintenance-network",
+          "EndpointID": "endpoint-admin",
+          "IPAddress": "172.20.0.2",
+          "IPPrefixLen": 24,
+          "Gateway": "",
+          "GlobalIPv6Address": ""
+        }
+      },
+      "Ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "192.0.2.1",
+            "HostPort": "15432"
+          }
+        ]
+      }
+    }
+  }
+]

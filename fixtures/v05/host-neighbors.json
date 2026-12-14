@@ -1,0 +1,9 @@
+[
+{"dev": "br-front", "dst": "172.30.0.2", "lladdr": "02:05:00:00:00:1f", "state": ["PERMANENT"]},
+{"dev": "br-front", "dst": "172.30.0.3", "lladdr": "02:05:00:00:00:20", "state": ["PERMANENT"]},
+{"dev": "br-front", "dst": "172.30.0.4", "lladdr": "02:05:00:00:00:21", "state": ["PERMANENT"]},
+{"dev": "br-back", "dst": "172.31.0.2", "lladdr": "02:05:00:00:00:22", "state": ["PERMANENT"]},
+{"dev": "br-back", "dst": "172.31.0.3", "lladdr": "02:05:00:00:00:23", "state": ["PERMANENT"]},
+{"dev": "br-back", "dst": "172.31.0.4", "lladdr": "02:05:00:00:00:24", "state": ["PERMANENT"]},
+{"dev": "br-back", "dst": "172.31.0.5", "lladdr": "02:05:00:00:00:25", "state": ["PERMANENT"]}
+]

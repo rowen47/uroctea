@@ -1,0 +1,52 @@
+{
+  "nodes": [
+    {
+      "id": "left",
+      "forwarding": true,
+      "interfaces": [
+        {
+          "id": "wan",
+          "addresses": []
+        },
+        {
+          "id": "transit",
+          "addresses": [],
+          "peer": {
+            "node": "right",
+            "interface": "transit"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "0.0.0.0/0",
+          "out": "wan"
+        },
+        {
+          "prefix": "203.0.113.0/24",
+          "out": "transit"
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "forwarding": true,
+      "interfaces": [
+        {
+          "id": "transit",
+          "addresses": [],
+          "peer": {
+            "node": "left",
+            "interface": "transit"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "203.0.113.0/24",
+          "out": "transit"
+        }
+      ]
+    }
+  ]
+}

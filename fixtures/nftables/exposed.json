@@ -1,0 +1,126 @@
+{
+  "nodes": [
+    {
+      "id": "client",
+      "interfaces": [
+        {
+          "id": "eth0",
+          "addresses": [
+            "192.0.2.20/24",
+            "192.0.2.130/32"
+          ],
+          "peer": {
+            "node": "edge",
+            "interface": "wan"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "0.0.0.0/0",
+          "out": "eth0"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "forwarding": true,
+      "interfaces": [
+        {
+          "id": "wan",
+          "addresses": [
+            "192.0.2.1/24"
+          ],
+          "peer": {
+            "node": "client",
+            "interface": "eth0"
+          }
+        },
+        {
+          "id": "transit",
+          "addresses": [
+            "10.0.0.1/30"
+          ],
+          "peer": {
+            "node": "hop",
+            "interface": "upstream"
+          }
+        },
+        {
+          "id": "guest",
+          "addresses": [
+            "198.51.100.1/24"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "172.19.0.0/24",
+          "out": "transit"
+        },
+        {
+          "prefix": "192.0.2.0/24",
+          "out": "wan"
+        }
+      ],
+      "nftables": "exposed-rules.json"
+    },
+    {
+      "id": "hop",
+      "forwarding": true,
+      "interfaces": [
+        {
+          "id": "upstream",
+          "addresses": [
+            "10.0.0.2/30"
+          ],
+          "peer": {
+            "node": "edge",
+            "interface": "transit"
+          }
+        },
+        {
+          "id": "inside",
+          "addresses": [
+            "172.19.0.1/24"
+          ],
+          "peer": {
+            "node": "db",
+            "interface": "eth0"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "172.19.0.0/24",
+          "out": "inside"
+        },
+        {
+          "prefix": "0.0.0.0/0",
+          "out": "upstream"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "interfaces": [
+        {
+          "id": "eth0",
+          "addresses": [
+            "172.19.0.2/24"
+          ],
+          "peer": {
+            "node": "hop",
+            "interface": "inside"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "0.0.0.0/0",
+          "out": "eth0"
+        }
+      ]
+    }
+  ]
+}

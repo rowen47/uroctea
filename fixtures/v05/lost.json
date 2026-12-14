@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "host": "host",
+  "nodes": [
+    {
+      "id": "host",
+      "link": "host-link.json",
+      "address": "host-address.json",
+      "route": "host-route.json",
+      "neighbors": "host-neighbors.json",
+      "routing": "main-only",
+      "forwarding": true,
+      "firewall": {
+        "format": "iptables-save",
+        "file": "lost.rules"
+      },
+      "masquerade": "stable-collision-free"
+    },
+    {
+      "id": "internet",
+      "link": "internet-link.json",
+      "address": "internet-address.json",
+      "route": "internet-route.json",
+      "neighbors": "internet-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "proxy",
+      "link": "proxy-link.json",
+      "address": "proxy-address.json",
+      "route": "proxy-route.json",
+      "neighbors": "proxy-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "frontend",
+      "link": "frontend-link.json",
+      "address": "frontend-address.json",
+      "route": "frontend-route.json",
+      "neighbors": "frontend-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "api",
+      "link": "api-link.json",
+      "address": "api-address.json",
+      "route": "api-route.json",
+      "neighbors": "api-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "db",
+      "link": "db-link.json",
+      "address": "db-address.json",
+      "route": "db-route.json",
+      "neighbors": "db-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "cache",
+      "link": "cache-link.json",
+      "address": "cache-address.json",
+      "route": "cache-route.json",
+      "neighbors": "cache-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "worker",
+      "link": "worker-link.json",
+      "address": "worker-address.json",
+      "route": "worker-route.json",
+      "neighbors": "worker-neighbors.json",
+      "routing": "main-only",
+      "forwarding": false,
+      "firewall": {
+        "format": "none"
+      }
+    }
+  ],
+  "links": [
+    {
+      "left": {
+        "node": "host",
+        "interface": "wan"
+      },
+      "right": {
+        "node": "internet",
+        "interface": "eth0"
+      }
+    }
+  ],
+  "zones": {
+    "internet": [
+      {
+        "node": "internet",
+        "interface": "eth0"
+      }
+    ]
+  },
+  "docker": {
+    "networks": "networks.json",
+    "containers": "containers.json",
+    "namespaces": {
+      "proxy": "proxy",
+      "frontend": "frontend",
+      "api": "api",
+      "db": "db",
+      "cache": "cache",
+      "worker": "worker"
+    },
+    "bridge_projection": "captured-unicast",
+    "bridge_netfilter": "disabled",
+    "bridge_filter": "none",
+    "publication_path": "captured-firewall",
+    "fdb": "fdb.json"
+  }
+}

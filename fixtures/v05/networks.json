@@ -1,0 +1,68 @@
+[
+  {
+    "Name": "front",
+    "Id": "net-front",
+    "Driver": "bridge",
+    "Internal": false,
+    "IPAM": {
+      "Config": [
+        {
+          "Subnet": "172.30.0.0/24",
+          "Gateway": "172.30.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.name": "br-front"
+    },
+    "Containers": {
+      "proxy": {
+        "EndpointID": "ep-proxy-front",
+        "IPv4Address": "172.30.0.2/24"
+      },
+      "frontend": {
+        "EndpointID": "ep-frontend-front",
+        "IPv4Address": "172.30.0.3/24"
+      },
+      "api": {
+        "EndpointID": "ep-api-front",
+        "IPv4Address": "172.30.0.4/24"
+      }
+    }
+  },
+  {
+    "Name": "back",
+    "Id": "net-back",
+    "Driver": "bridge",
+    "Internal": false,
+    "IPAM": {
+      "Config": [
+        {
+          "Subnet": "172.31.0.0/24",
+          "Gateway": "172.31.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.name": "br-back"
+    },
+    "Containers": {
+      "api": {
+        "EndpointID": "ep-api-back",
+        "IPv4Address": "172.31.0.2/24"
+      },
+      "db": {
+        "EndpointID": "ep-db-back",
+        "IPv4Address": "172.31.0.3/24"
+      },
+      "cache": {
+        "EndpointID": "ep-cache-back",
+        "IPv4Address": "172.31.0.4/24"
+      },
+      "worker": {
+        "EndpointID": "ep-worker-back",
+        "IPv4Address": "172.31.0.5/24"
+      }
+    }
+  }
+]

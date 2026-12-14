@@ -1,0 +1,80 @@
+[
+  {
+    "Name": "frontend",
+    "Id": "example-frontend-network",
+    "Driver": "bridge",
+    "Internal": false,
+    "IPAM": {
+      "Driver": "default",
+      "Config": [
+        {
+          "Subnet": "172.18.0.0/24",
+          "Gateway": "172.18.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.name": "br-app"
+    },
+    "Containers": {
+      "container-app": {
+        "Name": "app",
+        "EndpointID": "endpoint-app",
+        "IPv4Address": "172.18.0.2/24",
+        "IPv6Address": ""
+      }
+    }
+  },
+  {
+    "Name": "backend",
+    "Id": "example-backend-network",
+    "Driver": "bridge",
+    "Internal": false,
+    "IPAM": {
+      "Driver": "default",
+      "Config": [
+        {
+          "Subnet": "172.19.0.0/24",
+          "Gateway": "172.19.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.name": "br-db"
+    },
+    "Containers": {
+      "container-db": {
+        "Name": "db",
+        "EndpointID": "endpoint-db",
+        "IPv4Address": "172.19.0.2/24",
+        "IPv6Address": ""
+      }
+    }
+  },
+  {
+    "Name": "maintenance",
+    "Id": "example-maintenance-network",
+    "Driver": "bridge",
+    "Internal": true,
+    "IPAM": {
+      "Driver": "default",
+      "Config": [
+        {
+          "Subnet": "172.20.0.0/24",
+          "Gateway": "172.20.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.name": "br-admin"
+    },
+    "Containers": {
+      "container-db": {
+        "Name": "db",
+        "EndpointID": "endpoint-admin",
+        "IPv4Address": "172.20.0.2/24",
+        "IPv6Address": ""
+      }
+    }
+  }
+]

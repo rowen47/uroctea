@@ -1,0 +1,65 @@
+[
+  {
+    "mac": "02:05:00:00:00:1f",
+    "dev": "p-proxy-front",
+    "master": "br-front",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  },
+  {
+    "mac": "02:05:00:00:00:20",
+    "dev": "p-front-front",
+    "master": "br-front",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  },
+  {
+    "mac": "02:05:00:00:00:21",
+    "dev": "p-api-front",
+    "master": "br-front",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  },
+  {
+    "mac": "02:05:00:00:00:22",
+    "dev": "p-api-back",
+    "master": "br-back",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  },
+  {
+    "mac": "02:05:00:00:00:23",
+    "dev": "p-db-back",
+    "master": "br-back",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  },
+  {
+    "mac": "02:05:00:00:00:24",
+    "dev": "p-cache-back",
+    "master": "br-back",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  },
+  {
+    "mac": "02:05:00:00:00:25",
+    "dev": "p-worker-back",
+    "master": "br-back",
+    "flags": [
+      "master"
+    ],
+    "state": "static"
+  }
+]

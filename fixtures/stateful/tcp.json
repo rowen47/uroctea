@@ -1,0 +1,11 @@
+{
+  "client": "client",
+  "server": "db",
+  "packet": {
+    "src": "192.0.2.20",
+    "dst": "192.0.2.1",
+    "sport": 41500,
+    "dport": 15432,
+    "protocol": "tcp"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "policies": [
+    {
+      "id": "apps-establish-db",
+      "require": "all_connections",
+      "client": "client",
+      "server": "db",
+      "profile": "tcp_syn",
+      "original": {
+        "src": "192.0.2.20",
+        "dst": "192.0.2.1",
+        "sport": "41500:41504",
+        "dport": 15432
+      }
+    },
+    {
+      "id": "external-db-isolated",
+      "require": "no_connection",
+      "client": "client",
+      "server": "db",
+      "profile": "tcp_syn",
+      "original": {
+        "src": "192.0.2.130",
+        "dst": "192.0.2.1",
+        "sport": "41500:41504",
+        "dport": 15432
+      }
+    },
+    {
+      "id": "udp-reply",
+      "require": "some_connection",
+      "client": "client",
+      "server": "db",
+      "profile": "udp_first",
+      "original": {
+        "src": "192.0.2.20",
+        "dst": "192.0.2.1",
+        "sport": "41000:41004",
+        "dport": "12000:12002"
+      }
+    }
+  ]
+}

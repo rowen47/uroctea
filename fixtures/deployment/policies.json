@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "policies": [
+    {
+      "id": "frontend-must-reach-api-and-receive-reply",
+      "from": { "service": "frontend", "on_network": "front" },
+      "to": { "service": "api", "on_network": "front" },
+      "access": "direct",
+      "require": "all_connections",
+      "protocol": "udp",
+      "target_port": 9000,
+      "source_ports": "41200:41215"
+    },
+    {
+      "id": "frontend-must-stay-isolated-from-db",
+      "from": { "service": "frontend", "on_network": "front" },
+      "to": { "service": "db", "on_network": "back" },
+      "access": "direct",
+      "require": "no_connection",
+      "protocol": "tcp",
+      "target_port": 5432
+    },
+    {
+      "id": "db-must-have-no-published-bindings",
+      "to": { "service": "db" },
+      "access": "binding",
+      "require": "no_publication"
+    },
+    {
+      "id": "proxy-bindings-must-be-on-the-expected-ip",
+      "to": { "service": "proxy" },
+      "access": "binding",
+      "require": "allowed_bindings",
+      "host_ips": ["192.0.2.1"]
+    }
+  ]
+}

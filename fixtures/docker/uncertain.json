@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "edge",
+      "forwarding": true,
+      "iptables": "uncertain.rules",
+      "interfaces": [
+        {
+          "id": "wan",
+          "addresses": [
+            "198.51.100.10/24"
+          ]
+        },
+        {
+          "id": "app",
+          "addresses": [
+            "10.20.0.1/24"
+          ]
+        },
+        {
+          "id": "guest",
+          "addresses": [
+            "10.30.0.1/24"
+          ]
+        },
+        {
+          "id": "web",
+          "addresses": [
+            "172.18.0.1/24"
+          ],
+          "peer": {
+            "node": "web",
+            "interface": "eth0"
+          }
+        },
+        {
+          "id": "db",
+          "addresses": [
+            "172.19.0.1/24"
+          ],
+          "peer": {
+            "node": "db",
+            "interface": "eth0"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefix": "172.18.0.0/24",
+          "out": "web"
+        },
+        {
+          "prefix": "172.19.0.0/24",
+          "out": "db"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "interfaces": [
+        {
+          "id": "eth0",
+          "addresses": [
+            "172.18.0.2/24"
+          ],
+          "peer": {
+            "node": "edge",
+            "interface": "web"
+          }
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "interfaces": [
+        {
+          "id": "eth0",
+          "addresses": [
+            "172.19.0.2/24"
+          ],
+          "peer": {
+            "node": "edge",
+            "interface": "db"
+          }
+        }
+      ]
+    }
+  ]
+}

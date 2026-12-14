@@ -1,0 +1,25 @@
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+:DOCKER - [0:0]
+-A PREROUTING -i wan -d 192.0.2.1 -j DOCKER
+-A DOCKER -p tcp --dport 18080 -j DNAT --to-destination 172.30.0.2:8080
+-A DOCKER -p udp --dport 18080 -j DNAT --to-destination 172.30.0.2:8080
+-A POSTROUTING -s 172.31.0.0/24 -o wan -j MASQUERADE
+COMMIT
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:DOCKER-USER - [0:0]
+-A FORWARD -j DOCKER-USER
+-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -i wan -o br-front -d 172.30.0.2 -p tcp --dport 8080 -j ACCEPT
+-A FORWARD -i br-front -o br-back -d 172.31.0.5 -p tcp --dport 9000 -j ACCEPT
+-A FORWARD -i wan -o br-front -d 172.30.0.2 -p udp --dport 8080 -j ACCEPT
+-A FORWARD -i br-front -o br-back -d 172.31.0.5 -p udp --dport 9000 -j ACCEPT
+-A FORWARD -i br-back -o wan -j ACCEPT
+-A DOCKER-USER -j RETURN
+COMMIT

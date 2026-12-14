@@ -1,0 +1,133 @@
+[
+  {
+    "ifindex": 2,
+    "ifname": "wan",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether"
+  },
+  {
+    "ifindex": 3,
+    "ifname": "guest",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether"
+  },
+  {
+    "ifindex": 4,
+    "ifname": "br-app",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "bridge"
+    }
+  },
+  {
+    "ifindex": 5,
+    "ifname": "br-db",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "bridge"
+    }
+  },
+  {
+    "ifindex": 6,
+    "ifname": "br-admin",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "bridge"
+    }
+  },
+  {
+    "ifindex": 7,
+    "ifname": "vethapp",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "veth"
+    },
+    "link_index": 2,
+    "link_netnsid": 0,
+    "master": "br-app"
+  },
+  {
+    "ifindex": 8,
+    "ifname": "vethdb",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "veth"
+    },
+    "link_index": 2,
+    "link_netnsid": 0,
+    "master": "br-db"
+  },
+  {
+    "ifindex": 9,
+    "ifname": "vethadmin",
+    "flags": [
+      "BROADCAST",
+      "MULTICAST",
+      "UP",
+      "LOWER_UP"
+    ],
+    "mtu": 1500,
+    "operstate": "UP",
+    "link_type": "ether",
+    "linkinfo": {
+      "info_kind": "veth"
+    },
+    "link_index": 3,
+    "link_netnsid": 0,
+    "master": "br-admin"
+  }
+]

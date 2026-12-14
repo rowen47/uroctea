@@ -1,0 +1,4 @@
+[
+{"ifname": "eth0", "ifindex": 2, "addr_info": [{"family": "inet", "local": "172.30.0.4", "prefixlen": 24, "scope": "global"}]},
+{"ifname": "eth1", "ifindex": 3, "addr_info": [{"family": "inet", "local": "172.31.0.2", "prefixlen": 24, "scope": "global"}]}
+]

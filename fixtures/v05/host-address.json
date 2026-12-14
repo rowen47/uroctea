@@ -1,0 +1,12 @@
+[
+{"ifname": "wan", "ifindex": 2, "addr_info": [{"family": "inet", "local": "192.0.2.1", "prefixlen": 24, "scope": "global"}]},
+{"ifname": "br-front", "ifindex": 10, "addr_info": [{"family": "inet", "local": "172.30.0.1", "prefixlen": 24, "scope": "global"}]},
+{"ifname": "br-back", "ifindex": 20, "addr_info": [{"family": "inet", "local": "172.31.0.1", "prefixlen": 24, "scope": "global"}]},
+{"ifname": "p-proxy-front", "ifindex": 131, "addr_info": []},
+{"ifname": "p-front-front", "ifindex": 132, "addr_info": []},
+{"ifname": "p-api-front", "ifindex": 133, "addr_info": []},
+{"ifname": "p-api-back", "ifindex": 134, "addr_info": []},
+{"ifname": "p-db-back", "ifindex": 135, "addr_info": []},
+{"ifname": "p-cache-back", "ifindex": 136, "addr_info": []},
+{"ifname": "p-worker-back", "ifindex": 137, "addr_info": []}
+]

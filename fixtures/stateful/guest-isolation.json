@@ -1,0 +1,15 @@
+{
+  "start": {
+    "node": "edge",
+    "interface": "guest"
+  },
+  "profile": "tcp_syn",
+  "target": "db",
+  "expect": "isolated",
+  "original": {
+    "src": "198.51.100.0/24",
+    "dst": "172.19.0.2",
+    "dport": 5432,
+    "protocol": "tcp"
+  }
+}

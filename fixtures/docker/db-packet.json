@@ -1,0 +1,13 @@
+{
+  "start": {
+    "node": "edge",
+    "interface": "wan"
+  },
+  "packet": {
+    "src": "198.51.100.20",
+    "dst": "198.51.100.10",
+    "sport": 49152,
+    "dport": 15432,
+    "protocol": "tcp"
+  }
+}

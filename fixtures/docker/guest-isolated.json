@@ -1,0 +1,13 @@
+{
+  "start": {
+    "node": "edge",
+    "interface": "guest"
+  },
+  "original": {
+    "dst": "172.19.0.2",
+    "dport": 5432,
+    "protocol": "tcp"
+  },
+  "target": "db",
+  "expect": "isolated"
+}

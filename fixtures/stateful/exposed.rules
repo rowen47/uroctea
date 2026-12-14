@@ -1,0 +1,34 @@
+# Synthetic Docker-style iptables-save. The database is published to a source prefix.
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+:DOCKER - [0:0]
+-A PREROUTING -i wan -d 192.0.2.1/32 -j DOCKER
+-A DOCKER -p tcp -m tcp --dport 15432 -j DNAT --to-destination 172.19.0.2:5432
+-A DOCKER -p udp -m udp --dport 12000:12002 -j DNAT --to-destination 172.19.0.2
+-A POSTROUTING -o transit -s 192.0.2.20/32 -d 172.19.0.2/32 -p tcp -m tcp --sport 41500 --dport 5432 -j SNAT --to-source 10.0.0.1:40000
+-A POSTROUTING -o transit -d 172.19.0.2/32 -p tcp -m tcp --dport 5432 -j SNAT --to-source 10.0.0.1
+-A POSTROUTING -o transit -d 172.19.0.2/32 -p udp -m udp --dport 12000:12002 -j SNAT --to-source 10.0.0.1
+COMMIT
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:DOCKER-USER - [0:0]
+:DOCKER - [0:0]
+:LOCAL-PORTS - [0:0]
+-A INPUT -i wan -s 192.0.2.0/25 -d 192.0.2.1/32 -p udp -m udp --dport 10000:10002 -j LOCAL-PORTS
+-A INPUT -i wan -s 192.0.2.0/25 -d 192.0.2.1/32 -p udp -m udp --dport 10000:10002 -j ACCEPT
+-A LOCAL-PORTS -p udp -m udp --dport 10001 -j DROP
+-A LOCAL-PORTS -j RETURN
+-A FORWARD -j DOCKER-USER
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -j DOCKER
+-A DOCKER-USER -i guest -o transit -j DROP
+-A DOCKER-USER -i wan -o transit -p tcp -m conntrack --ctstate NEW --ctdir ORIGINAL --ctorigdst 192.0.2.1/32 --ctorigdstport 15432 -j RETURN
+-A DOCKER-USER -i wan -o transit -p tcp -m conntrack --ctstate NEW --ctorigdstport 15432 -j DROP
+-A DOCKER -i wan -o transit -d 172.19.0.2/32 -p tcp -m tcp --dport 5432 -m conntrack --ctstate NEW --ctorigdst 192.0.2.1/32 --ctorigdstport 15432 -j ACCEPT
+-A DOCKER -i wan -o transit -s 192.0.2.0/25 -d 172.19.0.0/24 -p udp -m udp --sport 41000:41010 --dport 12000:12002 -m conntrack --ctstate NEW -j ACCEPT
+COMMIT

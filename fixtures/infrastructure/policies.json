@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "policies": [
+    {
+      "id": "internet-cannot-establish-db",
+      "from": {
+        "network": "internet"
+      },
+      "to": {
+        "service": "db"
+      },
+      "access": "published",
+      "require": "no_connection",
+      "protocol": "tcp",
+      "target_port": 5432,
+      "source_ports": "41000:41007"
+    },
+    {
+      "id": "apps-reach-db",
+      "from": {
+        "service": "app"
+      },
+      "to": {
+        "service": "db",
+        "on_network": "backend"
+      },
+      "access": "direct",
+      "require": "all_connections",
+      "protocol": "tcp",
+      "target_port": 5432,
+      "source_ports": "41000:41007"
+    },
+    {
+      "id": "guests-are-isolated",
+      "from": {
+        "network": "guest"
+      },
+      "to": {
+        "service": "db",
+        "on_network": "backend"
+      },
+      "access": "direct",
+      "require": "no_connection",
+      "protocol": "tcp",
+      "target_port": 5432,
+      "source_ports": "41000:41007"
+    },
+    {
+      "id": "only-app-may-reach-db-from-captured-zone",
+      "from": {
+        "network": "non-db-clients"
+      },
+      "to": {
+        "service": "db",
+        "on_network": "backend"
+      },
+      "access": "direct",
+      "require": "no_connection",
+      "except_services": [
+        "app"
+      ],
+      "protocol": "tcp",
+      "target_port": 5432,
+      "source_ports": "41000:41007"
+    }
+  ]
+}

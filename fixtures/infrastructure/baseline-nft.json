@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "host": "host",
+  "nodes": [
+    {
+      "id": "host",
+      "link": "host-link.json",
+      "address": "host-address.json",
+      "route": "host-route.json",
+      "forwarding": true,
+      "routing": "main-only",
+      "firewall": {
+        "format": "nftables-json",
+        "file": "baseline-nft-rules.json"
+      }
+    },
+    {
+      "id": "app",
+      "link": "app-link.json",
+      "address": "app-address.json",
+      "route": "app-route.json",
+      "forwarding": false,
+      "routing": "main-only",
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "db",
+      "link": "db-link.json",
+      "address": "db-address.json",
+      "route": "db-route.json",
+      "forwarding": false,
+      "routing": "main-only",
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "internet",
+      "link": "internet-link.json",
+      "address": "internet-address.json",
+      "route": "internet-route.json",
+      "forwarding": false,
+      "routing": "main-only",
+      "firewall": {
+        "format": "none"
+      }
+    },
+    {
+      "id": "guest",
+      "link": "guest-link.json",
+      "address": "guest-address.json",
+      "route": "guest-route.json",
+      "forwarding": false,
+      "routing": "main-only",
+      "firewall": {
+        "format": "none"
+      }
+    }
+  ],
+  "links": [
+    {
+      "left": {
+        "node": "internet",
+        "interface": "eth0"
+      },
+      "right": {
+        "node": "host",
+        "interface": "wan"
+      }
+    },
+    {
+      "left": {
+        "node": "guest",
+        "interface": "eth0"
+      },
+      "right": {
+        "node": "host",
+        "interface": "guest"
+      }
+    }
+  ],
+  "zones": {
+    "internet": [
+      {
+        "node": "internet",
+        "interface": "eth0"
+      }
+    ],
+    "guest": [
+      {
+        "node": "guest",
+        "interface": "eth0"
+      }
+    ],
+    "non-db-clients": [
+      {
+        "node": "internet",
+        "interface": "eth0"
+      },
+      {
+        "node": "guest",
+        "interface": "eth0"
+      },
+      {
+        "node": "app",
+        "interface": "eth0"
+      }
+    ]
+  },
+  "docker": {
+    "networks": "docker-networks.json",
+    "containers": "docker-inspect.json",
+    "namespaces": {
+      "container-app": "app",
+      "container-db": "db"
+    },
+    "bridge_projection": "single-endpoint-routed",
+    "publication_path": "captured-firewall"
+  }
+}

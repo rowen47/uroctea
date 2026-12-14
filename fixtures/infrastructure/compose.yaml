@@ -1,0 +1,32 @@
+services:
+  app:
+    image: example.invalid/frontend:fixture
+    networks:
+      frontend: {ipv4_address: 172.18.0.2}
+  db:
+    image: example.invalid/database:fixture
+    networks:
+      backend: {ipv4_address: 172.19.0.2}
+      maintenance: {ipv4_address: 172.20.0.2}
+    ports:
+      - target: 5432
+        published: "15432"
+        host_ip: 192.0.2.1
+        protocol: tcp
+        mode: host
+networks:
+  frontend:
+    name: frontend
+    driver: bridge
+    internal: false
+    ipam: {config: [{subnet: 172.18.0.0/24}]}
+  backend:
+    name: backend
+    driver: bridge
+    internal: false
+    ipam: {config: [{subnet: 172.19.0.0/24}]}
+  maintenance:
+    name: maintenance
+    driver: bridge
+    internal: true
+    ipam: {config: [{subnet: 172.20.0.0/24}]}

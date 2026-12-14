@@ -1,0 +1,186 @@
+[
+  {
+    "Id": "proxy",
+    "Name": "proxy",
+    "State": {
+      "Running": true
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "proxy"
+      }
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "front": {
+          "NetworkID": "net-front",
+          "EndpointID": "ep-proxy-front",
+          "IPAddress": "172.30.0.2",
+          "IPPrefixLen": 24,
+          "Gateway": "172.30.0.1",
+          "MacAddress": "02:05:00:00:00:1f"
+        }
+      },
+      "Ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "192.0.2.1",
+            "HostPort": "18080"
+          }
+        ],
+        "8080/udp": [
+          {
+            "HostIp": "192.0.2.1",
+            "HostPort": "18080"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Id": "frontend",
+    "Name": "frontend",
+    "State": {
+      "Running": true
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "frontend"
+      }
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "front": {
+          "NetworkID": "net-front",
+          "EndpointID": "ep-frontend-front",
+          "IPAddress": "172.30.0.3",
+          "IPPrefixLen": 24,
+          "Gateway": "172.30.0.1",
+          "MacAddress": "02:05:00:00:00:20"
+        }
+      },
+      "Ports": {}
+    }
+  },
+  {
+    "Id": "api",
+    "Name": "api",
+    "State": {
+      "Running": true
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "api"
+      }
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "front": {
+          "NetworkID": "net-front",
+          "EndpointID": "ep-api-front",
+          "IPAddress": "172.30.0.4",
+          "IPPrefixLen": 24,
+          "Gateway": "172.30.0.1",
+          "MacAddress": "02:05:00:00:00:21"
+        },
+        "back": {
+          "NetworkID": "net-back",
+          "EndpointID": "ep-api-back",
+          "IPAddress": "172.31.0.2",
+          "IPPrefixLen": 24,
+          "Gateway": "172.31.0.1",
+          "MacAddress": "02:05:00:00:00:22"
+        }
+      },
+      "Ports": {}
+    }
+  },
+  {
+    "Id": "db",
+    "Name": "db",
+    "State": {
+      "Running": true
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "db"
+      }
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "back": {
+          "NetworkID": "net-back",
+          "EndpointID": "ep-db-back",
+          "IPAddress": "172.31.0.3",
+          "IPPrefixLen": 24,
+          "Gateway": "172.31.0.1",
+          "MacAddress": "02:05:00:00:00:23"
+        }
+      },
+      "Ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "192.0.2.1",
+            "HostPort": "15432"
+          }
+        ],
+        "5432/udp": [
+          {
+            "HostIp": "192.0.2.1",
+            "HostPort": "15432"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "Id": "cache",
+    "Name": "cache",
+    "State": {
+      "Running": true
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "cache"
+      }
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "back": {
+          "NetworkID": "net-back",
+          "EndpointID": "ep-cache-back",
+          "IPAddress": "172.31.0.4",
+          "IPPrefixLen": 24,
+          "Gateway": "172.31.0.1",
+          "MacAddress": "02:05:00:00:00:24"
+        }
+      },
+      "Ports": {}
+    }
+  },
+  {
+    "Id": "worker",
+    "Name": "worker",
+    "State": {
+      "Running": true
+    },
+    "Config": {
+      "Labels": {
+        "com.docker.compose.service": "worker"
+      }
+    },
+    "NetworkSettings": {
+      "Networks": {
+        "back": {
+          "NetworkID": "net-back",
+          "EndpointID": "ep-worker-back",
+          "IPAddress": "172.31.0.5",
+          "IPPrefixLen": 24,
+          "Gateway": "172.31.0.1",
+          "MacAddress": "02:05:00:00:00:25"
+        }
+      },
+      "Ports": {}
+    }
+  }
+]

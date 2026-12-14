@@ -1,0 +1,13 @@
+[
+  {
+    "dst": "default",
+    "dev": "eth0",
+    "gateway": "192.0.2.1"
+  },
+  {
+    "dst": "192.0.2.0/24",
+    "dev": "eth0",
+    "protocol": "kernel",
+    "scope": "link"
+  }
+]

@@ -1,0 +1,4 @@
+[
+{"ifindex": 2, "ifname": "eth0", "address": "02:05:00:00:00:21", "flags": ["UP"], "linkinfo": {"info_kind": "veth"}, "link_index": 133},
+{"ifindex": 3, "ifname": "eth1", "address": "02:05:00:00:00:22", "flags": ["UP"], "linkinfo": {"info_kind": "veth"}, "link_index": 134}
+]

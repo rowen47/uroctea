@@ -1,0 +1,83 @@
+[
+  {
+    "ifindex": 2,
+    "ifname": "wan",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "192.0.2.1",
+        "prefixlen": 24,
+        "scope": "global"
+      },
+      {
+        "family": "inet",
+        "local": "192.0.2.2",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 3,
+    "ifname": "guest",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "198.51.100.1",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 4,
+    "ifname": "br-app",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "172.18.0.1",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 5,
+    "ifname": "br-db",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "172.19.0.1",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 6,
+    "ifname": "br-admin",
+    "addr_info": [
+      {
+        "family": "inet",
+        "local": "172.20.0.1",
+        "prefixlen": 24,
+        "scope": "global"
+      }
+    ]
+  },
+  {
+    "ifindex": 7,
+    "ifname": "vethapp",
+    "addr_info": []
+  },
+  {
+    "ifindex": 8,
+    "ifname": "vethdb",
+    "addr_info": []
+  },
+  {
+    "ifindex": 9,
+    "ifname": "vethadmin",
+    "addr_info": []
+  }
+]

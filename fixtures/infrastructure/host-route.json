@@ -1,0 +1,32 @@
+[
+  {
+    "dst": "192.0.2.0/24",
+    "dev": "wan",
+    "protocol": "kernel",
+    "scope": "link"
+  },
+  {
+    "dst": "198.51.100.0/24",
+    "dev": "guest",
+    "protocol": "kernel",
+    "scope": "link"
+  },
+  {
+    "dst": "172.18.0.0/24",
+    "dev": "br-app",
+    "protocol": "kernel",
+    "scope": "link"
+  },
+  {
+    "dst": "172.19.0.0/24",
+    "dev": "br-db",
+    "protocol": "kernel",
+    "scope": "link"
+  },
+  {
+    "dst": "172.20.0.0/24",
+    "dev": "br-admin",
+    "protocol": "kernel",
+    "scope": "link"
+  }
+]

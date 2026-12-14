@@ -1,0 +1,20 @@
+# Synthetic saved IPv4 rules for a single-endpoint-per-bridge deployment.
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+:DOCKER - [0:0]
+-A PREROUTING -i wan -d 192.0.2.1/32 -j DOCKER
+-A DOCKER -p tcp -m tcp --dport 15432 -j DNAT --to-destination 172.19.0.2:5432
+COMMIT
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:DOCKER-USER - [0:0]
+-A FORWARD -j DOCKER-USER
+-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -i br-app -o br-db -p tcp -m tcp -d 172.19.0.2/32 --dport 5432 -m conntrack --ctstate NEW -j ACCEPT
+-A DOCKER-USER -j RETURN
+COMMIT

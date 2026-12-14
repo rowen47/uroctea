@@ -1,0 +1,6 @@
+{
+  "start": {
+    "node": "edge",
+    "interface": "wan"
+  }
+}

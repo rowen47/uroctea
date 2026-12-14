@@ -1,0 +1,13 @@
+{
+  "start": {
+    "node": "edge",
+    "interface": "wan"
+  },
+  "original": {
+    "dst": "198.51.100.10",
+    "dport": 8080,
+    "protocol": "tcp"
+  },
+  "target": "web",
+  "expect": "always_delivered"
+}

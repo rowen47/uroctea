@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "policies": [
+    {
+      "id": "no-new-public-db",
+      "from": {
+        "network": "internet"
+      },
+      "to": {
+        "service": "db"
+      },
+      "access": "published",
+      "require": "no_new_connections",
+      "target_port": 5432,
+      "source_ports": "41200:41215",
+      "protocol": "tcp"
+    }
+  ]
+}

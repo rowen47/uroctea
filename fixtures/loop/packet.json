@@ -1,0 +1,13 @@
+{
+  "start": {
+    "node": "left",
+    "interface": "wan"
+  },
+  "packet": {
+    "src": "192.0.2.7",
+    "dst": "203.0.113.8",
+    "sport": 49152,
+    "dport": 443,
+    "protocol": "tcp"
+  }
+}

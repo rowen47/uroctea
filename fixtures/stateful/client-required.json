@@ -1,0 +1,15 @@
+{
+  "start": {
+    "node": "edge",
+    "interface": "wan"
+  },
+  "profile": "tcp_syn",
+  "target": "db",
+  "expect": "always_delivered",
+  "original": {
+    "src": "192.0.2.0/25",
+    "dst": "192.0.2.1",
+    "dport": 15432,
+    "protocol": "tcp"
+  }
+}
